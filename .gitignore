@@ -1,0 +1,18 @@
+# Environments
+.env
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Vector Database
+chroma_db/
+
+# OS specific
+.DS_Store
+Thumbs.db
