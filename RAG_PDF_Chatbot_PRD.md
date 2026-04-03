@@ -59,9 +59,9 @@ US-05: Là người dùng, tôi muốn bot nói "Tôi không tìm thấy thông 
 ### Core
 | Layer | Technology | Lý do chọn |
 |-------|-----------|------------|
-| **LLM** | OpenAI GPT-4o-mini | Rẻ, đủ mạnh cho Q&A, dễ swap sang Gemini sau |
+| **LLM** | Gemini 1.5 Flash | Rẻ, đủ mạnh cho Q&A |
 | **Orchestration** | LangChain v0.2+ | Mục tiêu học tập chính của project |
-| **Embedding** | OpenAI `text-embedding-3-small` | Nhanh, rẻ, chất lượng tốt |
+| **Embedding** | Gemini Embeddings | Nhanh, rẻ, chất lượng tốt |
 | **Vector DB** | ChromaDB (local) | Không cần setup server, phù hợp MVP |
 | **Document Loader** | LangChain `PyPDFLoader` | Tích hợp sẵn trong LangChain |
 | **UI** | Streamlit | Build UI nhanh, không cần frontend skill |
@@ -99,7 +99,7 @@ US-05: Là người dùng, tôi muốn bot nói "Tôi không tìm thấy thông 
                                    └──┬───────────┬───┘
                                       │           │
                               ┌───────▼──┐   ┌────▼──────┐
-                              │ ChromaDB │   │ OpenAI API│
+                              │ ChromaDB │   │ Gemini API│
                               │(Vector   │   │(LLM +     │
                               │ Store)   │   │ Embedding)│
                               └──────────┘   └───────────┘
@@ -122,7 +122,7 @@ PDF File
         └─► RecursiveCharacterTextSplitter
               chunk_size = 1000
               chunk_overlap = 200   # Quan trọng: tránh mất context ở boundary
-              └─► OpenAIEmbeddings (text-embedding-3-small)
+              └─► GeminiEmbeddings
                     └─► ChromaDB.add_documents()
 ```
 
@@ -130,10 +130,10 @@ PDF File
 
 ```
 User Question
-  └─► OpenAIEmbeddings     # Embed câu hỏi
+  └─► GeminiEmbeddings     # Embed câu hỏi
         └─► ChromaDB.similarity_search(k=4)   # Lấy 4 chunks liên quan nhất
               └─► PromptTemplate              # Kết hợp context + question
-                    └─► ChatOpenAI (gpt-4o-mini)
+                    └─► ChatGemini (Gemini 1.5 Flash)
                           └─► Response + Source Documents
 ```
 
@@ -222,7 +222,7 @@ Project được coi là hoàn thành khi:
 | Rủi ro | Khả năng | Mitigation |
 |--------|----------|------------|
 | PDF có scan/image, không đọc được text | Trung bình | Dùng `pypdf` trước, fallback `pdfplumber` |
-| OpenAI API cost vượt budget | Thấp | Dùng `gpt-4o-mini`, đặt max_tokens=500 |
+| Gemini API cost vượt budget | Thấp | Dùng Gemini 1.5 Flash, đặt max_tokens=500 |
 | ChromaDB conflict version với LangChain | Cao | Pin version trong `requirements.txt` từ đầu |
 | Deploy HF Spaces bị timeout với PDF lớn | Trung bình | Giới hạn file size 10MB trong UI |
 

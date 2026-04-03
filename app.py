@@ -47,8 +47,8 @@ with st.sidebar:
     st.markdown("---")
     st.markdown("""
         **About**
-        
-        A simple RAG-based Chatbot built with LangChain, OpenAI API, Streamlit, and ChromaDB.
+
+        A simple RAG-based Chatbot built with LangChain, Gemini API, Streamlit, and ChromaDB.
     """)
 
 # Main UI for Chatting
